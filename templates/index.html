@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cloud File Sharing App</title>
+</head>
+<body>
+
+    <h1>Secure Cloud File Sharing App</h1>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+        <input type="file" name="file">
+        <button type="submit">Upload</button>
+    </form>
+
+    <h2>Uploaded Files</h2>
+
+    <ul>
+        {% for file in files %}
+            <li>
+                {{ file }} -
+                <a href="/download/{{ file }}">Secure Download Link</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
